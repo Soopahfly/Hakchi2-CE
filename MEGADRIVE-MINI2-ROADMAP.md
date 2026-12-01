@@ -18,7 +18,13 @@ Audit date 2026-12-01. The branch starts at Hakchi2 CE `mainline` commit [4fb309
 
 The Hakchi root and GUI [LICENSE](LICENSE) files contain GPL v3 text. Keep the existing license and notices. The repository carries [separate notices](hakchi_gui/Licenses) for dependencies and uses pinned submodules in [.gitmodules](.gitmodules). FelLib is pinned at `3f118ca2881537215f0bd9a011aa8b1c0a0eeea7` and its [bundled notice](hakchi_gui/Licenses/FelLib.txt) contains GPL v3 text. No dependency or outside code is incorporated by this change.
 
-GitHub returned HTTP 404 for [bufke/mini2-shell](https://github.com/bufke/mini2-shell), and a direct Git probe returned “Repository not found.” Source, revision, license, and provenance remain unverified. A reachable canonical source and its license are required before evaluating reuse. The diagnostics design can proceed independently.
+### mini2-shell
+
+The public [GitLab source at 86993221eed27e3ae5c527eb45ce540138ab3f1b](https://gitlab.com/bufke/mini2-shell/-/tree/86993221eed27e3ae5c527eb45ce540138ab3f1b) describes a Linux beta with a Rust host tool. Its [hardware notes](https://gitlab.com/bufke/mini2-shell/-/blob/86993221eed27e3ae5c527eb45ce540138ab3f1b/NOTES-mini2.md) report player-2 USB-A for FEL, the same `1F3A:EFE8` ID as Mini 1, and an 8 GB Samsung eMMC on the examined board. These are upstream hardware observations. Windows enumeration, variation across regions and revisions, and this project's own hardware checks remain open.
+
+The [README](https://gitlab.com/bufke/mini2-shell/-/blob/86993221eed27e3ae5c527eb45ce540138ab3f1b/README.md) describes a board-specific RAM boot that exposes eMMC as USB mass storage. Its archive inspection code offers local and device-backed entry points in [probe.rs](https://gitlab.com/bufke/mini2-shell/-/blob/86993221eed27e3ae5c527eb45ce540138ab3f1b/tool/crates/mdmini-core/src/probe.rs). Both the boot workflow and device-backed inspection sit outside Phase 1. For later offline study, the README identifies the title and emulator profile tables, cover atlas, and loose ROM loading. It shows an expanded stock carousel on real hardware and reports a Sega CD title crashing after the title screen. Treat cartridge and Sega CD compatibility as separate validation tracks.
+
+The [license](https://gitlab.com/bufke/mini2-shell/-/blob/86993221eed27e3ae5c527eb45ce540138ab3f1b/LICENSE) contains AGPL v3 text. [CREDITS.md](https://gitlab.com/bufke/mini2-shell/-/blob/86993221eed27e3ae5c527eb45ce540138ab3f1b/CREDITS.md) and the Cargo workspace declare AGPL-3.0-or-later. The credits trace material to SpineGen, Hakchi and its device-side project, MArchiveBatchTool, and m2-unpacker. Use the published findings as references for this design. Review file-level provenance, notices, and applicable license obligations before proposing any reuse or combined distribution. This branch imports no mini2-shell code or assets.
 
 ## Phase 1 — opt-in diagnostics
 
